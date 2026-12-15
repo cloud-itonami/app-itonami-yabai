@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-yabai-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiYabai",
+  "ontologySha256": "94a1ca42f1b91b408c9a6d4148c936a2d1b9031ff379d8973b4351365d6b29ee",
+  "ontologyMetadataSha256": "b1615dcbdfd55a53a38b8806ffedb344731ce8274e421501589953c3a0341d9d",
+  "sdkTreeSha256": "fbbe46749ebb785f6e1b7388352fad12a95880d57d9ea6d22aa7084dc1da9c3f",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "860ed5d294027ce950bf26f8268d19419982930d20568aa54d579aecce2e831c"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "a1fd1db2befa580ed53ce859595baaf01beebd7f6b533b71a682bb959b09b3af"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "933c75310c23f4b9bfed7603c7df511f541293f113e3a926ab4ede14432761a7"
+    },
+    {
+      "path": "sdk/ontology/actions/approveEnforcementDecision.ts",
+      "sha256": "a8d1bc9edca6ae17b05390e6ef8ff952902d10e7e5319727b45efeb42d3d679a"
+    },
+    {
+      "path": "sdk/ontology/actions/completeRiskAssessment.ts",
+      "sha256": "84af02669dfc5a99594e5ad335fef42a900f1c720cf36e4f5cd7c5db029e64fb"
+    },
+    {
+      "path": "sdk/ontology/actions/deactivateEntityRecord.ts",
+      "sha256": "af3f68faf307fd4b1207d004aa6b05bab66cc79ea682b048e644ff84985787d5"
+    },
+    {
+      "path": "sdk/ontology/actions/initiatePipelineRun.ts",
+      "sha256": "13ba110621de37192843c830cd462ff940a557c5ee76b5cb69b5336de4d6ac9e"
+    },
+    {
+      "path": "sdk/ontology/actions/publishKotodamaArtifact.ts",
+      "sha256": "ca9d9e251b2a0d1508842a6524668b3ec2c594366a6f9a4c4ff56609117ee843"
+    },
+    {
+      "path": "sdk/ontology/actions/triggerDeploymentRollback.ts",
+      "sha256": "27fd00809837bed58a905b4fea1dfb45b492b4b3a80d4cf6ebbb1dbfe4343fd1"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ef6c51bda63d364900aa2d0d7858b5f25587469016724f8a30860b91ac29902f"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "d3539c8cee01e941a625761d27ee4e47080e90aa5a907792096baa2840f1eaac"
+    },
+    {
+      "path": "sdk/ontology/objects/DeploymentRun.ts",
+      "sha256": "0c4d90438b6ecec9589486e6a8c32bdef01bd2a56899044e5259f6196628bc3a"
+    },
+    {
+      "path": "sdk/ontology/objects/EnforcementDecision.ts",
+      "sha256": "b41a1d198649ca7bcd014605f5a198901923f1ef3d8c4e2d106451c437eef7b5"
+    },
+    {
+      "path": "sdk/ontology/objects/EntityRecord.ts",
+      "sha256": "362fdf4448583beb9ff7bd16364482e75898825ec84962af0c631f2a9f89a7d4"
+    },
+    {
+      "path": "sdk/ontology/objects/KotodamaArtifact.ts",
+      "sha256": "535021ed59d7e346c8303e0a09a0edca575d4a158d41b65fbc28646122bd7a34"
+    },
+    {
+      "path": "sdk/ontology/objects/PipelineRun.ts",
+      "sha256": "1aa907d35e8196e9e42593d9069c096b1bc31ffcc3875aa146aff8d12da5f819"
+    },
+    {
+      "path": "sdk/ontology/objects/WellbecomingRiskAssessment.ts",
+      "sha256": "b2d83a96febe9af24358dd8e638fae7dfbefe5d32c75c32e313e57592a012629"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
