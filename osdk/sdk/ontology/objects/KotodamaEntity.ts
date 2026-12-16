@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { EntityRecord } from './EntityRecord.js';
+import type { WellbecomingRiskRecord } from './WellbecomingRiskRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +15,35 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace KotodamaArtifact {
+export namespace KotodamaEntity {
   export type PropertyKeys =
-    | 'artifactId'
-    | 'artifactType'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
+    | 'entityLabel'
+    | 'entityType'
     | 'executionMode'
     | 'governanceStatus'
     | 'isPublished'
-    | 'language'
-    | 'publishedAt'
+    | 'lastModifiedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'schemaVersion'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'waveNumber';
+    | 'validationDigest';
 
   export interface Links {
-    readonly governedEntityRecords: EntityRecord.ObjectSet;
+    readonly referencingRisks: $SingleLinkAccessor<WellbecomingRiskRecord>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ArtifactId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly artifactId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ArtifactType'
-     */
-    readonly artifactType: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,6 +65,18 @@ export namespace KotodamaArtifact {
     /**
      *   property status: active
      *
+     *   display name: 'EntityLabel'
+     */
+    readonly entityLabel: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityType'
+     */
+    readonly entityType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -87,15 +95,27 @@ export namespace KotodamaArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'Language'
+     *   display name: 'LastModifiedAt'
      */
-    readonly language: $PropType['string'] | undefined;
+    readonly lastModifiedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PublishedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly publishedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemaVersion'
+     */
+    readonly schemaVersion: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -108,44 +128,38 @@ export namespace KotodamaArtifact {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WaveNumber'
-     */
-    readonly waveNumber: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<KotodamaArtifact, KotodamaArtifact.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<KotodamaEntity, KotodamaEntity.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof KotodamaArtifact.Props = keyof KotodamaArtifact.Props,
-  > = $Osdk.Instance<KotodamaArtifact, OPTIONS, K>;
+    K extends keyof KotodamaEntity.Props = keyof KotodamaEntity.Props,
+  > = $Osdk.Instance<KotodamaEntity, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof KotodamaArtifact.Props = keyof KotodamaArtifact.Props,
+    K extends keyof KotodamaEntity.Props = keyof KotodamaEntity.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface KotodamaArtifact extends $ObjectTypeDefinition {
+export interface KotodamaEntity extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'KotodamaArtifact';
+  apiName: 'KotodamaEntity';
   primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: KotodamaArtifact.ObjectSet;
-    props: KotodamaArtifact.Props;
-    linksType: KotodamaArtifact.Links;
-    strictProps: KotodamaArtifact.StrictProps;
+    objectSet: KotodamaEntity.ObjectSet;
+    props: KotodamaEntity.Props;
+    linksType: KotodamaEntity.Links;
+    strictProps: KotodamaEntity.StrictProps;
     requiredProps: 'entityId';
-    apiName: 'KotodamaArtifact';
-    description: 'A Kotodama S-form governance artifact (e.g., kotodama.jsonld) that defines ontology constraints and invariants.';
-    displayName: 'Kotodama Artifact';
+    apiName: 'KotodamaEntity';
+    description: 'A governed content entity from the Kotodama knowledge graph, representing a domain concept or artifact.';
+    displayName: 'Kotodama Entity';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,13 +167,13 @@ export interface KotodamaArtifact extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governedEntityRecords: $ObjectMetadata.Link<EntityRecord, true>;
+      referencingRisks: $ObjectMetadata.Link<WellbecomingRiskRecord, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -168,15 +182,9 @@ export interface KotodamaArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ArtifactId'
+       *   display name: 'CanonicalTargetId'
        */
-      artifactId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ArtifactType'
-       */
-      artifactType: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,6 +206,18 @@ export interface KotodamaArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityLabel'
+       */
+      entityLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityType'
+       */
+      entityType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -216,15 +236,27 @@ export interface KotodamaArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Language'
+       *   display name: 'LastModifiedAt'
        */
-      language: $PropertyDef<'string', 'nullable', 'single'>;
+      lastModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PublishedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemaVersion'
+       */
+      schemaVersion: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,14 +269,8 @@ export interface KotodamaArtifact extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WaveNumber'
-       */
-      waveNumber: $PropertyDef<'integer', 'nullable', 'single'>;
     };
-    rid: 'ri.KotodamaArtifact';
+    rid: 'ri.KotodamaEntity';
     status: 'ACTIVE';
     titleProperty: 'entityId';
     type: 'object';
@@ -252,13 +278,13 @@ export interface KotodamaArtifact extends $ObjectTypeDefinition {
   };
 }
 
-export const KotodamaArtifact = {
+export const KotodamaEntity = {
   type: 'object',
-  apiName: 'KotodamaArtifact',
+  apiName: 'KotodamaEntity',
   osdkMetadata: $osdkMetadata,
   primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.KotodamaArtifact',
+    rid: 'ri.KotodamaEntity',
   },
-} satisfies KotodamaArtifact & { internalDoNotUseMetadata: { rid: string } } as KotodamaArtifact;
+} satisfies KotodamaEntity & { internalDoNotUseMetadata: { rid: string } } as KotodamaEntity;

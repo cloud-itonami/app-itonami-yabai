@@ -8,7 +8,7 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace approveEnforcementDecision {
+export namespace activateEnforcementPolicy {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
     adrReference: {
@@ -17,35 +17,47 @@ export namespace approveEnforcementDecision {
       nullable: false;
       type: 'string';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    decidedAt: {
-      displayName: 'DecidedAt';
+    effectiveFrom: {
+      displayName: 'EffectiveFrom';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    decisionId: {
-      displayName: 'DecisionId';
+    effectiveUntil: {
+      displayName: 'EffectiveUntil';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
+      nullable: true;
+      type: 'timestamp';
     };
-    decisionStatus: {
-      displayName: 'DecisionStatus';
+    egressAllowed: {
+      displayName: 'EgressAllowed';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
+      nullable: true;
+      type: 'boolean';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    enforcementLevel: {
+      displayName: 'EnforcementLevel';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     entityId: {
       displayName: 'EntityId';
@@ -65,14 +77,20 @@ export namespace approveEnforcementDecision {
       nullable: false;
       type: 'string';
     };
-    isBinding: {
-      displayName: 'IsBinding';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    rationale: {
-      displayName: 'Rationale';
+    policyName: {
+      displayName: 'PolicyName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -92,20 +110,24 @@ export namespace approveEnforcementDecision {
   };
 
   /**
-   * Transitions an EnforcementDecision from 'proposed' to 'approved', sets isBinding to true, and records decidedAt.
+   * Sets an enforcement policy to active with a computed effectiveFrom timestamp.
    */
   export interface Params {
     readonly adrReference: ActionParam.PrimitiveType<'string'>;
 
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly decidedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly effectiveFrom?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly decisionId: ActionParam.PrimitiveType<'string'>;
+    readonly effectiveUntil?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly decisionStatus: ActionParam.PrimitiveType<'string'>;
+    readonly egressAllowed?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly enforcementLevel: ActionParam.PrimitiveType<'string'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
@@ -113,9 +135,11 @@ export namespace approveEnforcementDecision {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isBinding?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly rationale?: ActionParam.PrimitiveType<'string'> | null;
+    readonly policyName: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +149,72 @@ export namespace approveEnforcementDecision {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Transitions an EnforcementDecision from 'proposed' to 'approved', sets isBinding to true, and records decidedAt.
+     * Sets an enforcement policy to active with a computed effectiveFrom timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: approveEnforcementDecision.Params,
+      args: activateEnforcementPolicy.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<approveEnforcementDecision.Params>,
+      args: ReadonlyArray<activateEnforcementPolicy.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Transitions an EnforcementDecision from 'proposed' to 'approved', sets isBinding to true, and records decidedAt.
+ * Sets an enforcement policy to active with a computed effectiveFrom timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} adrReference
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} [decidedAt]
- * @param {ActionParam.PrimitiveType<"string">} decisionId
- * @param {ActionParam.PrimitiveType<"string">} decisionStatus
+ * @param {ActionParam.PrimitiveType<"timestamp">} [effectiveFrom]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [effectiveUntil]
+ * @param {ActionParam.PrimitiveType<"boolean">} [egressAllowed]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} enforcementLevel
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isBinding]
- * @param {ActionParam.PrimitiveType<"string">} [rationale]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} policyName
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface approveEnforcementDecision extends ActionDefinition<approveEnforcementDecision.Signatures> {
+export interface activateEnforcementPolicy extends ActionDefinition<activateEnforcementPolicy.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'approveEnforcementDecision';
-    description: "Transitions an EnforcementDecision from 'proposed' to 'approved', sets isBinding to true, and records decidedAt.";
-    displayName: 'Approve Enforcement Decision';
+    apiName: 'activateEnforcementPolicy';
+    description: 'Sets an enforcement policy to active with a computed effectiveFrom timestamp.';
+    displayName: 'Activate Enforcement Policy';
     modifiedEntities: {
-      EnforcementDecision: {
+      EnforcementPolicy: {
         created: true;
         modified: false;
       };
     };
-    parameters: approveEnforcementDecision.ParamsDefinition;
-    rid: 'ri.action.approve-enforcement-decision';
+    parameters: activateEnforcementPolicy.ParamsDefinition;
+    rid: 'ri.action.activate-enforcement-policy';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'approve-enforcement-decision';
+    unsanitizedApiName: 'activate-enforcement-policy';
 
-    signatures: approveEnforcementDecision.Signatures;
+    signatures: activateEnforcementPolicy.Signatures;
   };
-  apiName: 'approveEnforcementDecision';
+  apiName: 'activateEnforcementPolicy';
   type: 'action';
-  unsanitizedApiName: 'approve-enforcement-decision';
+  unsanitizedApiName: 'activate-enforcement-policy';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const approveEnforcementDecision: approveEnforcementDecision = {
-  apiName: 'approveEnforcementDecision',
+export const activateEnforcementPolicy: activateEnforcementPolicy = {
+  apiName: 'activateEnforcementPolicy',
   type: 'action',
-  unsanitizedApiName: 'approve-enforcement-decision',
+  unsanitizedApiName: 'activate-enforcement-policy',
   osdkMetadata: $osdkMetadata,
 };

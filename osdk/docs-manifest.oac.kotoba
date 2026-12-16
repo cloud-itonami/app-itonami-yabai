@@ -1,0 +1,60 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-yabai
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.yabaiwellbecominggovernance.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-yabai")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 8)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "260303-yabai-pipeline-runbook.md")
+    (:md/role :doc)
+    (:md/bytes 1788)
+    (:md/sha256 "1b8a8d9913fc52f7d69b714e9922babf3327ab3cbea484aa1e1cb9963f99dce9"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "260303-yabai-wellbecoming-risk-design.md")
+    (:md/role :doc)
+    (:md/bytes 5141)
+    (:md/sha256 "8df0be5ae7ed101c05f1563ec8c506bcaebadf18fe51ae3771ec79a327e5dd21"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "260313-yabai-enforcement-adr.md")
+    (:md/role :adr)
+    (:md/bytes 1960)
+    (:md/sha256 "25250bd3bdba53331af401d2919fca4a97bf12ee0e73634c8ce49a86c41d25c4"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 15741)
+    (:md/sha256 "183dbf36e193befae50695e8bb4283cc9b30cc97c01e0b7d0f1fe49820211672"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "MIGRATION-TODO.md")
+    (:md/role :doc)
+    (:md/bytes 2102)
+    (:md/sha256 "1869739309a13c0aeb38d38307cfb39531dfd410fef233bb8d6d198d38791493"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "content/public/260303-yabai-wellbecoming-risk-design.md")
+    (:md/role :doc)
+    (:md/bytes 5141)
+    (:md/sha256 "8df0be5ae7ed101c05f1563ec8c506bcaebadf18fe51ae3771ec79a327e5dd21"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 10859)
+    (:md/sha256 "a0e7a195de6fbe60e8f7802cbc38d6cc812cdae6c85075ff846970d44128f40f"))
+
+  (instance :gov/DocumentationArtifact :md/doc-8
+    (:md/path "origins/README.md")
+    (:md/role :readme)
+    (:md/bytes 7289)
+    (:md/sha256 "ad5c890964c760cb56573a5d1c9b911953b3ac7333773d54c1adab7d10522b2c"))
+
+)

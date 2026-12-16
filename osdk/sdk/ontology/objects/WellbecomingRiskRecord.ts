@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WellbecomingRiskAssessment } from './WellbecomingRiskAssessment.js';
-import type { DeploymentRun } from './DeploymentRun.js';
+import type { EnforcementPolicy } from './EnforcementPolicy.js';
+import type { KotodamaEntity } from './KotodamaEntity.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,46 +16,43 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PipelineRun {
+export namespace WellbecomingRiskRecord {
   export type PropertyKeys =
-    | 'completedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'durationSeconds'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'runId'
-    | 'startedAt'
-    | 'status'
-    | 'triggeredBy'
+    | 'identifiedAt'
+    | 'likelihoodEstimate'
+    | 'mitigationActive'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'riskCategory'
+    | 'riskTitle'
+    | 'severityScore'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly riskAssessments: WellbecomingRiskAssessment.ObjectSet;
-    readonly validatingDeploymentRun: $SingleLinkAccessor<DeploymentRun>;
+    readonly mitigatingPolicy: EnforcementPolicy.ObjectSet;
+    readonly referencedEntity: KotodamaEntity.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompletedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly completedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DurationSeconds'
-     */
-    readonly durationSeconds: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -83,27 +80,51 @@ export namespace PipelineRun {
     /**
      *   property status: active
      *
-     *   display name: 'RunId'
+     *   display name: 'IdentifiedAt'
      */
-    readonly runId: $PropType['string'] | undefined;
+    readonly identifiedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'LikelihoodEstimate'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly likelihoodEstimate: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'MitigationActive'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly mitigationActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TriggeredBy'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly triggeredBy: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RiskCategory'
+     */
+    readonly riskCategory: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RiskTitle'
+     */
+    readonly riskTitle: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SeverityScore'
+     */
+    readonly severityScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +140,35 @@ export namespace PipelineRun {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PipelineRun, PipelineRun.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<WellbecomingRiskRecord, WellbecomingRiskRecord.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PipelineRun.Props = keyof PipelineRun.Props,
-  > = $Osdk.Instance<PipelineRun, OPTIONS, K>;
+    K extends keyof WellbecomingRiskRecord.Props = keyof WellbecomingRiskRecord.Props,
+  > = $Osdk.Instance<WellbecomingRiskRecord, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PipelineRun.Props = keyof PipelineRun.Props,
+    K extends keyof WellbecomingRiskRecord.Props = keyof WellbecomingRiskRecord.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PipelineRun extends $ObjectTypeDefinition {
+export interface WellbecomingRiskRecord extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PipelineRun';
+  apiName: 'WellbecomingRiskRecord';
   primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PipelineRun.ObjectSet;
-    props: PipelineRun.Props;
-    linksType: PipelineRun.Links;
-    strictProps: PipelineRun.StrictProps;
+    objectSet: WellbecomingRiskRecord.ObjectSet;
+    props: WellbecomingRiskRecord.Props;
+    linksType: WellbecomingRiskRecord.Links;
+    strictProps: WellbecomingRiskRecord.StrictProps;
     requiredProps: 'entityId';
-    apiName: 'PipelineRun';
-    description: 'A single execution of the Yabai data pipeline, tracking status, duration, and outcome.';
-    displayName: 'Pipeline Run';
+    apiName: 'WellbecomingRiskRecord';
+    description: 'A tracked risk item from the Yabai wellbecoming risk design document, with severity and mitigation status.';
+    displayName: 'Wellbecoming Risk Record';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,14 +176,14 @@ export interface PipelineRun extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      riskAssessments: $ObjectMetadata.Link<WellbecomingRiskAssessment, true>;
-      validatingDeploymentRun: $ObjectMetadata.Link<DeploymentRun, false>;
+      mitigatingPolicy: $ObjectMetadata.Link<EnforcementPolicy, true>;
+      referencedEntity: $ObjectMetadata.Link<KotodamaEntity, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -171,21 +192,15 @@ export interface PipelineRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CompletedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DurationSeconds'
-       */
-      durationSeconds: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,27 +228,51 @@ export interface PipelineRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RunId'
+       *   display name: 'IdentifiedAt'
        */
-      runId: $PropertyDef<'string', 'nullable', 'single'>;
+      identifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'LikelihoodEstimate'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      likelihoodEstimate: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'MitigationActive'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      mitigationActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TriggeredBy'
+       *   display name: 'OntologyVerificationState'
        */
-      triggeredBy: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RiskCategory'
+       */
+      riskCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RiskTitle'
+       */
+      riskTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SeverityScore'
+       */
+      severityScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,7 +286,7 @@ export interface PipelineRun extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.PipelineRun';
+    rid: 'ri.WellbecomingRiskRecord';
     status: 'ACTIVE';
     titleProperty: 'entityId';
     type: 'object';
@@ -255,13 +294,13 @@ export interface PipelineRun extends $ObjectTypeDefinition {
   };
 }
 
-export const PipelineRun = {
+export const WellbecomingRiskRecord = {
   type: 'object',
-  apiName: 'PipelineRun',
+  apiName: 'WellbecomingRiskRecord',
   osdkMetadata: $osdkMetadata,
   primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PipelineRun',
+    rid: 'ri.WellbecomingRiskRecord',
   },
-} satisfies PipelineRun & { internalDoNotUseMetadata: { rid: string } } as PipelineRun;
+} satisfies WellbecomingRiskRecord & { internalDoNotUseMetadata: { rid: string } } as WellbecomingRiskRecord;

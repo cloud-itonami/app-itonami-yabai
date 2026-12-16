@@ -2,121 +2,141 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.yabaiwellbecoming.ontology
+(ontology cloud.itonami.yabaiwellbecominggovernance.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-yabai")
-  (:iri-base "https://itonami.cloud/ns/yabai-wellbecoming#")
+  (:iri-base "https://itonami.cloud/ns/yabai-wellbecoming-governance#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :yabai-wellbecoming/PipelineRun
+  (class :yabai-wellbecoming-governance/YabaiPipelineRun
     (:extends [:kotoba/Resource])
-    (:implements [:yabai-wellbecoming/DomainGovernedArtifact])
-    (:primary-key :yabai-wellbecoming/entityId)
-    (:required [:yabai-wellbecoming/entityId :yabai-wellbecoming/runId :yabai-wellbecoming/status :yabai-wellbecoming/startedAt :yabai-wellbecoming/completedAt :yabai-wellbecoming/durationSeconds :yabai-wellbecoming/triggeredBy])
-    (:invariant "Every WellbecomingRiskAssessment must be linked to at least one PipelineRun before an EnforcementDecision can be created.")
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :yabai-wellbecoming-governance/entityId)
+    (:required [:yabai-wellbecoming-governance/entityId :yabai-wellbecoming-governance/runId :yabai-wellbecoming-governance/startedAt :yabai-wellbecoming-governance/completedAt :yabai-wellbecoming-governance/outcomeStatus :yabai-wellbecoming-governance/retryCount])
+    (:invariant "A pipeline run must have a valid validationDigest before transitioning from VALIDATE_ONLY to VALIDATE_AND_EXECUTE.")
     (:meaning "governance"))
 
-  (class :yabai-wellbecoming/WellbecomingRiskAssessment
+  (class :yabai-wellbecoming-governance/WellbecomingRiskRecord
     (:extends [:kotoba/Resource])
-    (:implements [:yabai-wellbecoming/DomainGovernedArtifact])
-    (:primary-key :yabai-wellbecoming/entityId)
-    (:required [:yabai-wellbecoming/entityId :yabai-wellbecoming/assessmentId :yabai-wellbecoming/riskCategory :yabai-wellbecoming/severity :yabai-wellbecoming/likelihood :yabai-wellbecoming/mitigationStatus :yabai-wellbecoming/assessedAt])
-    (:invariant "An EntityRecord cannot be deactivated while any active EnforcementDecision references it.")
-    (:meaning "lifecycle"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :yabai-wellbecoming-governance/entityId)
+    (:required [:yabai-wellbecoming-governance/entityId :yabai-wellbecoming-governance/riskTitle :yabai-wellbecoming-governance/riskCategory :yabai-wellbecoming-governance/severityScore :yabai-wellbecoming-governance/likelihoodEstimate :yabai-wellbecoming-governance/mitigationActive :yabai-wellbecoming-governance/identifiedAt])
+    (:invariant "A risk record with severityScore > 7.0 and mitigationActive = false must be linked to at least one active EnforcementPolicy.")
+    (:meaning "risk-management"))
 
-  (class :yabai-wellbecoming/EnforcementDecision
+  (class :yabai-wellbecoming-governance/EnforcementPolicy
     (:extends [:kotoba/Resource])
-    (:implements [:yabai-wellbecoming/DomainGovernedArtifact])
-    (:primary-key :yabai-wellbecoming/entityId)
-    (:required [:yabai-wellbecoming/entityId :yabai-wellbecoming/decisionId :yabai-wellbecoming/adrReference :yabai-wellbecoming/decisionStatus :yabai-wellbecoming/decidedAt :yabai-wellbecoming/isBinding :yabai-wellbecoming/rationale])
-    (:invariant "A KotodamaArtifact must belong to wave >= 2 and have language set before it can be published.")
-    (:meaning "publication"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :yabai-wellbecoming-governance/entityId)
+    (:required [:yabai-wellbecoming-governance/entityId :yabai-wellbecoming-governance/policyName :yabai-wellbecoming-governance/adrReference :yabai-wellbecoming-governance/enforcementLevel :yabai-wellbecoming-governance/egressAllowed :yabai-wellbecoming-governance/effectiveFrom :yabai-wellbecoming-governance/effectiveUntil])
+    (:invariant "egressPermitted must be false on any YabaiPipelineRun whose linked EnforcementPolicy has egressAllowed = false.")
+    (:meaning "security"))
 
-  (class :yabai-wellbecoming/EntityRecord
+  (class :yabai-wellbecoming-governance/WasmAppviewBuild
     (:extends [:kotoba/Resource])
-    (:implements [:yabai-wellbecoming/DomainGovernedArtifact])
-    (:primary-key :yabai-wellbecoming/entityId)
-    (:required [:yabai-wellbecoming/entityId :yabai-wellbecoming/entityType :yabai-wellbecoming/schemaVersion :yabai-wellbecoming/isActive])
-    (:invariant "A DeploymentRun targeting production must have a completed PipelineRun with status 'completed' as a validation prerequisite.")
-    (:meaning "safety"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :yabai-wellbecoming-governance/entityId)
+    (:required [:yabai-wellbecoming-governance/entityId :yabai-wellbecoming-governance/buildId :yabai-wellbecoming-governance/sourceCommitSha :yabai-wellbecoming-governance/targetPlatform :yabai-wellbecoming-governance/artifactSizeBytes :yabai-wellbecoming-governance/buildTimestamp :yabai-wellbecoming-governance/wranglerDeployed])
+    (:invariant "A WasmAppviewBuild with wranglerDeployed = true must have e2ePassed = true and a non-null validatingRun link.")
+    (:meaning "build-provenance"))
 
-  (class :yabai-wellbecoming/KotodamaArtifact
+  (class :yabai-wellbecoming-governance/KotodamaEntity
     (:extends [:kotoba/Resource])
-    (:implements [:yabai-wellbecoming/DomainGovernedArtifact])
-    (:primary-key :yabai-wellbecoming/entityId)
-    (:required [:yabai-wellbecoming/entityId :yabai-wellbecoming/artifactId :yabai-wellbecoming/artifactType :yabai-wellbecoming/waveNumber :yabai-wellbecoming/language :yabai-wellbecoming/isPublished :yabai-wellbecoming/publishedAt])
-    (:invariant "An EnforcementDecision with isBinding=true must reference an ADR document and have a decidedAt timestamp.")
-    (:meaning "enforcement"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :yabai-wellbecoming-governance/entityId)
+    (:required [:yabai-wellbecoming-governance/entityId :yabai-wellbecoming-governance/entityLabel :yabai-wellbecoming-governance/entityType :yabai-wellbecoming-governance/schemaVersion :yabai-wellbecoming-governance/lastModifiedAt :yabai-wellbecoming-governance/isPublished])
+    (:invariant "A KotodamaEntity with isPublished = true must have a schemaVersion matching the current Kotodama S-form specification.")
+    (:meaning "knowledge-graph"))
 
-  (class :yabai-wellbecoming/DeploymentRun
+  (class :yabai-wellbecoming-governance/MigrationTask
     (:extends [:kotoba/Resource])
-    (:implements [:yabai-wellbecoming/DomainGovernedArtifact])
-    (:primary-key :yabai-wellbecoming/entityId)
-    (:required [:yabai-wellbecoming/entityId :yabai-wellbecoming/deploymentId :yabai-wellbecoming/environment :yabai-wellbecoming/buildStatus :yabai-wellbecoming/deployStatus :yabai-wellbecoming/deployedAt :yabai-wellbecoming/rollbackTriggered])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :yabai-wellbecoming-governance/entityId)
+    (:required [:yabai-wellbecoming-governance/entityId :yabai-wellbecoming-governance/taskTitle :yabai-wellbecoming-governance/taskStatus :yabai-wellbecoming-governance/priorityRank :yabai-wellbecoming-governance/estimatedHours :yabai-wellbecoming-governance/assignedTo :yabai-wellbecoming-governance/dueDate])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A Wrangler-based deployment execution for the Yabai appview, tracking build and deploy stages."))
+    (:meaning "A tracked migration task from MIGRATION-TODO.md, representing work needed to complete the Yabai wave transition."))
 
-  (relation :yabai-wellbecoming/pipelineRunProducesRiskAssessment
-    (:from :yabai-wellbecoming/PipelineRun)
-    (:to :yabai-wellbecoming/WellbecomingRiskAssessment)
-    (:foreign-key :yabai-wellbecoming/entityId))
+  (relation :yabai-wellbecoming-governance/pipelineRunExecutedUnderPolicy
+    (:from :yabai-wellbecoming-governance/YabaiPipelineRun)
+    (:to :yabai-wellbecoming-governance/EnforcementPolicy)
+    (:foreign-key :yabai-wellbecoming-governance/entityId))
 
-  (relation :yabai-wellbecoming/riskAssessmentInformsEnforcement
-    (:from :yabai-wellbecoming/WellbecomingRiskAssessment)
-    (:to :yabai-wellbecoming/EnforcementDecision)
-    (:foreign-key :yabai-wellbecoming/entityId))
+  (relation :yabai-wellbecoming-governance/riskRecordMitigatedByPolicy
+    (:from :yabai-wellbecoming-governance/WellbecomingRiskRecord)
+    (:to :yabai-wellbecoming-governance/EnforcementPolicy)
+    (:foreign-key :yabai-wellbecoming-governance/entityId))
 
-  (relation :yabai-wellbecoming/entityRecordReferencedByEnforcement
-    (:from :yabai-wellbecoming/EntityRecord)
-    (:to :yabai-wellbecoming/EnforcementDecision)
-    (:foreign-key :yabai-wellbecoming/entityId))
+  (relation :yabai-wellbecoming-governance/wasmBuildValidatedByPipeline
+    (:from :yabai-wellbecoming-governance/WasmAppviewBuild)
+    (:to :yabai-wellbecoming-governance/YabaiPipelineRun)
+    (:foreign-key :yabai-wellbecoming-governance/entityId))
 
-  (relation :yabai-wellbecoming/kotodamaArtifactGovernsEntityRecord
-    (:from :yabai-wellbecoming/KotodamaArtifact)
-    (:to :yabai-wellbecoming/EntityRecord)
-    (:foreign-key :yabai-wellbecoming/entityId))
+  (relation :yabai-wellbecoming-governance/kotodamaEntityReferencedByRisk
+    (:from :yabai-wellbecoming-governance/WellbecomingRiskRecord)
+    (:to :yabai-wellbecoming-governance/KotodamaEntity)
+    (:foreign-key :yabai-wellbecoming-governance/entityId))
 
-  (relation :yabai-wellbecoming/deploymentRunValidatedByPipelineRun
-    (:from :yabai-wellbecoming/DeploymentRun)
-    (:to :yabai-wellbecoming/PipelineRun)
-    (:foreign-key :yabai-wellbecoming/entityId))
+  (relation :yabai-wellbecoming-governance/migrationTaskTrackedByPipeline
+    (:from :yabai-wellbecoming-governance/MigrationTask)
+    (:to :yabai-wellbecoming-governance/YabaiPipelineRun)
+    (:foreign-key :yabai-wellbecoming-governance/entityId))
 
-  (action :yabai-wellbecoming/initiate-pipeline-run
-    (:target :yabai-wellbecoming/PipelineRun)
+  (cross-relation :yabai-wellbecoming-governance/yabaiWellbecomingGovernanceToRepositoryAnchor
+    (:from :yabai-wellbecoming-governance/YabaiPipelineRun)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :yabai-wellbecoming-governance/repositoryAnchorId))
+
+  (cross-relation :yabai-wellbecoming-governance/yabaiWellbecomingGovernanceToCanonicalParent
+    (:from :yabai-wellbecoming-governance/YabaiPipelineRun)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :yabai-wellbecoming-governance/canonicalTargetId))
+
+  (action :yabai-wellbecoming-governance/admit-pipeline-run
+    (:target :yabai-wellbecoming-governance/YabaiPipelineRun)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Creates a new PipelineRun record and sets status to 'running' with the current timestamp as startedAt."))
+    (:meaning "Creates a new pipeline run record with VALIDATE_ONLY admission and computes the validation digest."))
 
-  (action :yabai-wellbecoming/complete-risk-assessment
-    (:target :yabai-wellbecoming/WellbecomingRiskAssessment)
+  (action :yabai-wellbecoming-governance/escalate-wellbecoming-risk
+    (:target :yabai-wellbecoming-governance/WellbecomingRiskRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Updates a WellbecomingRiskAssessment to set mitigationStatus to 'resolved' and records the completion timestamp."))
+    (:meaning "Increases the severity score of a risk record and flags it for immediate policy review."))
 
-  (action :yabai-wellbecoming/approve-enforcement-decision
-    (:target :yabai-wellbecoming/EnforcementDecision)
+  (action :yabai-wellbecoming-governance/activate-enforcement-policy
+    (:target :yabai-wellbecoming-governance/EnforcementPolicy)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Transitions an EnforcementDecision from 'proposed' to 'approved', sets isBinding to true, and records decidedAt."))
+    (:meaning "Sets an enforcement policy to active with a computed effectiveFrom timestamp."))
 
-  (action :yabai-wellbecoming/deactivate-entity-record
-    (:target :yabai-wellbecoming/EntityRecord)
+  (action :yabai-wellbecoming-governance/promote-wasm-build
+    (:target :yabai-wellbecoming-governance/WasmAppviewBuild)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Sets isActive to false on an EntityRecord and updates the updatedAt timestamp to mark deactivation."))
+    (:meaning "Marks a WASM build as Wrangler-deployed after E2E validation passes."))
 
-  (action :yabai-wellbecoming/publish-kotodama-artifact
-    (:target :yabai-wellbecoming/KotodamaArtifact)
+  (action :yabai-wellbecoming-governance/publish-kotodama-entity
+    (:target :yabai-wellbecoming-governance/KotodamaEntity)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Sets isPublished to true on a KotodamaArtifact and records the publishedAt timestamp."))
+    (:meaning "Sets a Kotodama entity to published status and stamps the lastModifiedAt timestamp."))
 
-  (action :yabai-wellbecoming/trigger-deployment-rollback
-    (:target :yabai-wellbecoming/DeploymentRun)
+  (action :yabai-wellbecoming-governance/complete-migration-task
+    (:target :yabai-wellbecoming-governance/MigrationTask)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Sets rollbackTriggered to true on a DeploymentRun and records the rollback initiation."))
+    (:meaning "Marks a migration task as DONE and records the completedAt timestamp."))
 
 )

@@ -1,8 +1,11 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PipelineRun } from './PipelineRun.js';
-import type { EnforcementDecision } from './EnforcementDecision.js';
+import type { EnforcementPolicy } from './EnforcementPolicy.js';
+import type { WasmAppviewBuild } from './WasmAppviewBuild.js';
+import type { MigrationTask } from './MigrationTask.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,40 +19,45 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace WellbecomingRiskAssessment {
+export namespace YabaiPipelineRun {
   export type PropertyKeys =
-    | 'assessedAt'
-    | 'assessmentId'
+    | 'canonicalTargetId'
+    | 'completedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'likelihood'
-    | 'mitigationStatus'
-    | 'riskCategory'
-    | 'severity'
+    | 'ontologyVerificationState'
+    | 'outcomeStatus'
+    | 'repositoryAnchorId'
+    | 'retryCount'
+    | 'runId'
+    | 'startedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly enforcementDecisions: EnforcementDecision.ObjectSet;
-    readonly producingPipelineRun: $SingleLinkAccessor<PipelineRun>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly policyApplied: EnforcementPolicy.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly trackedTasks: $SingleLinkAccessor<MigrationTask>;
+    readonly validatedBuilds: $SingleLinkAccessor<WasmAppviewBuild>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssessedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assessedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AssessmentId'
+     *   display name: 'CompletedAt'
      */
-    readonly assessmentId: $PropType['string'] | undefined;
+    readonly completedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -83,27 +91,39 @@ export namespace WellbecomingRiskAssessment {
     /**
      *   property status: active
      *
-     *   display name: 'Likelihood'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly likelihood: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MitigationStatus'
+     *   display name: 'OutcomeStatus'
      */
-    readonly mitigationStatus: $PropType['string'] | undefined;
+    readonly outcomeStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RiskCategory'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly riskCategory: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Severity'
+     *   display name: 'RetryCount'
      */
-    readonly severity: $PropType['integer'] | undefined;
+    readonly retryCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RunId'
+     */
+    readonly runId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StartedAt'
+     */
+    readonly startedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +139,35 @@ export namespace WellbecomingRiskAssessment {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<WellbecomingRiskAssessment, WellbecomingRiskAssessment.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<YabaiPipelineRun, YabaiPipelineRun.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof WellbecomingRiskAssessment.Props = keyof WellbecomingRiskAssessment.Props,
-  > = $Osdk.Instance<WellbecomingRiskAssessment, OPTIONS, K>;
+    K extends keyof YabaiPipelineRun.Props = keyof YabaiPipelineRun.Props,
+  > = $Osdk.Instance<YabaiPipelineRun, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof WellbecomingRiskAssessment.Props = keyof WellbecomingRiskAssessment.Props,
+    K extends keyof YabaiPipelineRun.Props = keyof YabaiPipelineRun.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface WellbecomingRiskAssessment extends $ObjectTypeDefinition {
+export interface YabaiPipelineRun extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'WellbecomingRiskAssessment';
+  apiName: 'YabaiPipelineRun';
   primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: WellbecomingRiskAssessment.ObjectSet;
-    props: WellbecomingRiskAssessment.Props;
-    linksType: WellbecomingRiskAssessment.Links;
-    strictProps: WellbecomingRiskAssessment.StrictProps;
+    objectSet: YabaiPipelineRun.ObjectSet;
+    props: YabaiPipelineRun.Props;
+    linksType: YabaiPipelineRun.Links;
+    strictProps: YabaiPipelineRun.StrictProps;
     requiredProps: 'entityId';
-    apiName: 'WellbecomingRiskAssessment';
-    description: 'A structured risk evaluation for a Yabai wellbecoming initiative, capturing severity, likelihood, and mitigation status.';
-    displayName: 'Wellbecoming Risk Assessment';
+    apiName: 'YabaiPipelineRun';
+    description: 'A single governed execution of the Yabai CI/CD pipeline, tracking admission mode, validation digest, and outcome.';
+    displayName: 'Yabai Pipeline Run';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,14 +175,17 @@ export interface WellbecomingRiskAssessment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      enforcementDecisions: $ObjectMetadata.Link<EnforcementDecision, true>;
-      producingPipelineRun: $ObjectMetadata.Link<PipelineRun, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      policyApplied: $ObjectMetadata.Link<EnforcementPolicy, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      trackedTasks: $ObjectMetadata.Link<MigrationTask, false>;
+      validatedBuilds: $ObjectMetadata.Link<WasmAppviewBuild, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -171,15 +194,15 @@ export interface WellbecomingRiskAssessment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AssessedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      assessedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AssessmentId'
+       *   display name: 'CompletedAt'
        */
-      assessmentId: $PropertyDef<'string', 'nullable', 'single'>;
+      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,27 +236,39 @@ export interface WellbecomingRiskAssessment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Likelihood'
+       *   display name: 'OntologyVerificationState'
        */
-      likelihood: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MitigationStatus'
+       *   display name: 'OutcomeStatus'
        */
-      mitigationStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      outcomeStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RiskCategory'
+       *   display name: 'RepositoryAnchorId'
        */
-      riskCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Severity'
+       *   display name: 'RetryCount'
        */
-      severity: $PropertyDef<'integer', 'nullable', 'single'>;
+      retryCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RunId'
+       */
+      runId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StartedAt'
+       */
+      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,7 +282,7 @@ export interface WellbecomingRiskAssessment extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.WellbecomingRiskAssessment';
+    rid: 'ri.YabaiPipelineRun';
     status: 'ACTIVE';
     titleProperty: 'entityId';
     type: 'object';
@@ -255,13 +290,13 @@ export interface WellbecomingRiskAssessment extends $ObjectTypeDefinition {
   };
 }
 
-export const WellbecomingRiskAssessment = {
+export const YabaiPipelineRun = {
   type: 'object',
-  apiName: 'WellbecomingRiskAssessment',
+  apiName: 'YabaiPipelineRun',
   osdkMetadata: $osdkMetadata,
   primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.WellbecomingRiskAssessment',
+    rid: 'ri.YabaiPipelineRun',
   },
-} satisfies WellbecomingRiskAssessment & { internalDoNotUseMetadata: { rid: string } } as WellbecomingRiskAssessment;
+} satisfies YabaiPipelineRun & { internalDoNotUseMetadata: { rid: string } } as YabaiPipelineRun;

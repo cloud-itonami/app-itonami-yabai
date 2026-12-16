@@ -1,6 +1,6 @@
-export { approveEnforcementDecision } from './actions/approveEnforcementDecision.js';
-export { completeRiskAssessment } from './actions/completeRiskAssessment.js';
-export { deactivateEntityRecord } from './actions/deactivateEntityRecord.js';
-export { initiatePipelineRun } from './actions/initiatePipelineRun.js';
-export { publishKotodamaArtifact } from './actions/publishKotodamaArtifact.js';
-export { triggerDeploymentRollback } from './actions/triggerDeploymentRollback.js';
+export { activateEnforcementPolicy } from './actions/activateEnforcementPolicy.js';
+export { admitPipelineRun } from './actions/admitPipelineRun.js';
+export { completeMigrationTask } from './actions/completeMigrationTask.js';
+export { escalateWellbecomingRisk } from './actions/escalateWellbecomingRisk.js';
+export { promoteWasmBuild } from './actions/promoteWasmBuild.js';
+export { publishKotodamaEntity } from './actions/publishKotodamaEntity.js';
