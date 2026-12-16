@@ -8,26 +8,38 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace initiatePipelineRun {
+export namespace promoteWasmBuild {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    completedAt: {
-      displayName: 'CompletedAt';
+    artifactSizeBytes: {
+      displayName: 'ArtifactSizeBytes';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
+    buildId: {
+      displayName: 'BuildId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    buildTimestamp: {
+      displayName: 'BuildTimestamp';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    durationSeconds: {
-      displayName: 'DurationSeconds';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -53,28 +65,28 @@ export namespace initiatePipelineRun {
       nullable: false;
       type: 'string';
     };
-    runId: {
-      displayName: 'RunId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    startedAt: {
-      displayName: 'StartedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    status: {
-      displayName: 'Status';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    triggeredBy: {
-      displayName: 'TriggeredBy';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sourceCommitSha: {
+      displayName: 'SourceCommitSha';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    targetPlatform: {
+      displayName: 'TargetPlatform';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -89,17 +101,27 @@ export namespace initiatePipelineRun {
       nullable: false;
       type: 'string';
     };
+    wranglerDeployed: {
+      displayName: 'WranglerDeployed';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
   };
 
   /**
-   * Creates a new PipelineRun record and sets status to 'running' with the current timestamp as startedAt.
+   * Marks a WASM build as Wrangler-deployed after E2E validation passes.
    */
   export interface Params {
-    readonly completedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly artifactSizeBytes?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly buildId: ActionParam.PrimitiveType<'string'>;
+
+    readonly buildTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly durationSeconds?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -109,85 +131,90 @@ export namespace initiatePipelineRun {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly runId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly startedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly status: ActionParam.PrimitiveType<'string'>;
+    readonly sourceCommitSha: ActionParam.PrimitiveType<'string'>;
 
-    readonly triggeredBy?: ActionParam.PrimitiveType<'string'> | null;
+    readonly targetPlatform: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly wranglerDeployed?: ActionParam.PrimitiveType<'boolean'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new PipelineRun record and sets status to 'running' with the current timestamp as startedAt.
+     * Marks a WASM build as Wrangler-deployed after E2E validation passes.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: initiatePipelineRun.Params,
+      args: promoteWasmBuild.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<initiatePipelineRun.Params>,
+      args: ReadonlyArray<promoteWasmBuild.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Creates a new PipelineRun record and sets status to 'running' with the current timestamp as startedAt.
+ * Marks a WASM build as Wrangler-deployed after E2E validation passes.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [completedAt]
+ * @param {ActionParam.PrimitiveType<"integer">} [artifactSizeBytes]
+ * @param {ActionParam.PrimitiveType<"string">} buildId
+ * @param {ActionParam.PrimitiveType<"timestamp">} [buildTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"integer">} [durationSeconds]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} runId
- * @param {ActionParam.PrimitiveType<"timestamp">} startedAt
- * @param {ActionParam.PrimitiveType<"string">} status
- * @param {ActionParam.PrimitiveType<"string">} [triggeredBy]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sourceCommitSha
+ * @param {ActionParam.PrimitiveType<"string">} targetPlatform
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"boolean">} [wranglerDeployed]
  */
-export interface initiatePipelineRun extends ActionDefinition<initiatePipelineRun.Signatures> {
+export interface promoteWasmBuild extends ActionDefinition<promoteWasmBuild.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'initiatePipelineRun';
-    description: "Creates a new PipelineRun record and sets status to 'running' with the current timestamp as startedAt.";
-    displayName: 'Initiate Pipeline Run';
+    apiName: 'promoteWasmBuild';
+    description: 'Marks a WASM build as Wrangler-deployed after E2E validation passes.';
+    displayName: 'Promote WASM Build';
     modifiedEntities: {
-      PipelineRun: {
+      WasmAppviewBuild: {
         created: true;
         modified: false;
       };
     };
-    parameters: initiatePipelineRun.ParamsDefinition;
-    rid: 'ri.action.initiate-pipeline-run';
+    parameters: promoteWasmBuild.ParamsDefinition;
+    rid: 'ri.action.promote-wasm-build';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'initiate-pipeline-run';
+    unsanitizedApiName: 'promote-wasm-build';
 
-    signatures: initiatePipelineRun.Signatures;
+    signatures: promoteWasmBuild.Signatures;
   };
-  apiName: 'initiatePipelineRun';
+  apiName: 'promoteWasmBuild';
   type: 'action';
-  unsanitizedApiName: 'initiate-pipeline-run';
+  unsanitizedApiName: 'promote-wasm-build';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const initiatePipelineRun: initiatePipelineRun = {
-  apiName: 'initiatePipelineRun',
+export const promoteWasmBuild: promoteWasmBuild = {
+  apiName: 'promoteWasmBuild',
   type: 'action',
-  unsanitizedApiName: 'initiate-pipeline-run',
+  unsanitizedApiName: 'promote-wasm-build',
   osdkMetadata: $osdkMetadata,
 };

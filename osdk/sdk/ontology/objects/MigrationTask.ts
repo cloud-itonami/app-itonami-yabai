@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PipelineRun } from './PipelineRun.js';
+import type { YabaiPipelineRun } from './YabaiPipelineRun.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +15,42 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace DeploymentRun {
+export namespace MigrationTask {
   export type PropertyKeys =
-    | 'buildStatus'
+    | 'assignedTo'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'deployedAt'
-    | 'deploymentId'
-    | 'deployStatus'
+    | 'dueDate'
     | 'egressPermitted'
     | 'entityId'
-    | 'environment'
+    | 'estimatedHours'
     | 'executionMode'
     | 'governanceStatus'
-    | 'rollbackTriggered'
+    | 'ontologyVerificationState'
+    | 'priorityRank'
+    | 'repositoryAnchorId'
+    | 'taskStatus'
+    | 'taskTitle'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly validationPipelineRuns: PipelineRun.ObjectSet;
+    readonly trackingRun: YabaiPipelineRun.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BuildStatus'
+     *   display name: 'AssignedTo'
      */
-    readonly buildStatus: $PropType['string'] | undefined;
+    readonly assignedTo: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,21 +60,9 @@ export namespace DeploymentRun {
     /**
      *   property status: active
      *
-     *   display name: 'DeployedAt'
+     *   display name: 'DueDate'
      */
-    readonly deployedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DeploymentId'
-     */
-    readonly deploymentId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DeployStatus'
-     */
-    readonly deployStatus: $PropType['string'] | undefined;
+    readonly dueDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -81,9 +78,9 @@ export namespace DeploymentRun {
     /**
      *   property status: active
      *
-     *   display name: 'Environment'
+     *   display name: 'EstimatedHours'
      */
-    readonly environment: $PropType['string'] | undefined;
+    readonly estimatedHours: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -99,9 +96,33 @@ export namespace DeploymentRun {
     /**
      *   property status: active
      *
-     *   display name: 'RollbackTriggered'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly rollbackTriggered: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PriorityRank'
+     */
+    readonly priorityRank: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TaskStatus'
+     */
+    readonly taskStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TaskTitle'
+     */
+    readonly taskTitle: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +138,35 @@ export namespace DeploymentRun {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<DeploymentRun, DeploymentRun.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<MigrationTask, MigrationTask.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DeploymentRun.Props = keyof DeploymentRun.Props,
-  > = $Osdk.Instance<DeploymentRun, OPTIONS, K>;
+    K extends keyof MigrationTask.Props = keyof MigrationTask.Props,
+  > = $Osdk.Instance<MigrationTask, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DeploymentRun.Props = keyof DeploymentRun.Props,
+    K extends keyof MigrationTask.Props = keyof MigrationTask.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface DeploymentRun extends $ObjectTypeDefinition {
+export interface MigrationTask extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'DeploymentRun';
+  apiName: 'MigrationTask';
   primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: DeploymentRun.ObjectSet;
-    props: DeploymentRun.Props;
-    linksType: DeploymentRun.Links;
-    strictProps: DeploymentRun.StrictProps;
+    objectSet: MigrationTask.ObjectSet;
+    props: MigrationTask.Props;
+    linksType: MigrationTask.Links;
+    strictProps: MigrationTask.StrictProps;
     requiredProps: 'entityId';
-    apiName: 'DeploymentRun';
-    description: 'A Wrangler-based deployment execution for the Yabai appview, tracking build and deploy stages.';
-    displayName: 'Deployment Run';
+    apiName: 'MigrationTask';
+    description: 'A tracked migration task from MIGRATION-TODO.md, representing work needed to complete the Yabai wave transition.';
+    displayName: 'Migration Task';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,13 +174,13 @@ export interface DeploymentRun extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      validationPipelineRuns: $ObjectMetadata.Link<PipelineRun, true>;
+      trackingRun: $ObjectMetadata.Link<YabaiPipelineRun, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -168,9 +189,15 @@ export interface DeploymentRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BuildStatus'
+       *   display name: 'AssignedTo'
        */
-      buildStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      assignedTo: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,21 +207,9 @@ export interface DeploymentRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DeployedAt'
+       *   display name: 'DueDate'
        */
-      deployedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DeploymentId'
-       */
-      deploymentId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DeployStatus'
-       */
-      deployStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      dueDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,9 +225,9 @@ export interface DeploymentRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Environment'
+       *   display name: 'EstimatedHours'
        */
-      environment: $PropertyDef<'string', 'nullable', 'single'>;
+      estimatedHours: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -228,9 +243,33 @@ export interface DeploymentRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RollbackTriggered'
+       *   display name: 'OntologyVerificationState'
        */
-      rollbackTriggered: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PriorityRank'
+       */
+      priorityRank: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TaskStatus'
+       */
+      taskStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TaskTitle'
+       */
+      taskTitle: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,7 +283,7 @@ export interface DeploymentRun extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.DeploymentRun';
+    rid: 'ri.MigrationTask';
     status: 'ACTIVE';
     titleProperty: 'entityId';
     type: 'object';
@@ -252,13 +291,13 @@ export interface DeploymentRun extends $ObjectTypeDefinition {
   };
 }
 
-export const DeploymentRun = {
+export const MigrationTask = {
   type: 'object',
-  apiName: 'DeploymentRun',
+  apiName: 'MigrationTask',
   osdkMetadata: $osdkMetadata,
   primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.DeploymentRun',
+    rid: 'ri.MigrationTask',
   },
-} satisfies DeploymentRun & { internalDoNotUseMetadata: { rid: string } } as DeploymentRun;
+} satisfies MigrationTask & { internalDoNotUseMetadata: { rid: string } } as MigrationTask;

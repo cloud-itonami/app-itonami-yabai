@@ -1,6 +1,8 @@
-export { DeploymentRun } from './objects/DeploymentRun.js';
-export { EnforcementDecision } from './objects/EnforcementDecision.js';
-export { EntityRecord } from './objects/EntityRecord.js';
-export { KotodamaArtifact } from './objects/KotodamaArtifact.js';
-export { PipelineRun } from './objects/PipelineRun.js';
-export { WellbecomingRiskAssessment } from './objects/WellbecomingRiskAssessment.js';
+export { EnforcementPolicy } from './objects/EnforcementPolicy.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { KotodamaEntity } from './objects/KotodamaEntity.js';
+export { MigrationTask } from './objects/MigrationTask.js';
+export { SekaiShushuDomain } from './objects/SekaiShushuDomain.js';
+export { WasmAppviewBuild } from './objects/WasmAppviewBuild.js';
+export { WellbecomingRiskRecord } from './objects/WellbecomingRiskRecord.js';
+export { YabaiPipelineRun } from './objects/YabaiPipelineRun.js';

@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,328 +34,434 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-yabai under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
-export const objPipelineRun = defineObject({
-  apiName: "PipelineRun",
-  displayName: "Pipeline Run",
-  pluralDisplayName: "Pipeline Runs",
-  description: "A single execution of the Yabai data pipeline, tracking status, duration, and outcome.",
+export const objYabaiPipelineRun = defineObject({
+  apiName: "YabaiPipelineRun",
+  displayName: "Yabai Pipeline Run",
+  pluralDisplayName: "Yabai Pipeline Runs",
+  description: "A single governed execution of the Yabai CI/CD pipeline, tracking admission mode, validation digest, and outcome.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     runId: str(),
-    status: str(),
     startedAt: ts(),
     completedAt: ts(),
-    durationSeconds: int(),
-    triggeredBy: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    outcomeStatus: str(),
+    retryCount: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objWellbecomingRiskAssessment = defineObject({
-  apiName: "WellbecomingRiskAssessment",
-  displayName: "Wellbecoming Risk Assessment",
-  pluralDisplayName: "Wellbecoming Risk Assessments",
-  description: "A structured risk evaluation for a Yabai wellbecoming initiative, capturing severity, likelihood, and mitigation status.",
+export const objWellbecomingRiskRecord = defineObject({
+  apiName: "WellbecomingRiskRecord",
+  displayName: "Wellbecoming Risk Record",
+  pluralDisplayName: "Wellbecoming Risk Records",
+  description: "A tracked risk item from the Yabai wellbecoming risk design document, with severity and mitigation status.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    assessmentId: str(),
+    riskTitle: str(),
     riskCategory: str(),
-    severity: int(),
-    likelihood: dbl(),
-    mitigationStatus: str(),
-    assessedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    severityScore: dbl(),
+    likelihoodEstimate: dbl(),
+    mitigationActive: bool(),
+    identifiedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objEnforcementDecision = defineObject({
-  apiName: "EnforcementDecision",
-  displayName: "Enforcement Decision",
-  pluralDisplayName: "Enforcement Decisions",
-  description: "An ADR-backed enforcement decision governing Yabai platform behavior, including rationale and approval chain.",
+export const objEnforcementPolicy = defineObject({
+  apiName: "EnforcementPolicy",
+  displayName: "Enforcement Policy",
+  pluralDisplayName: "Enforcement Policys",
+  description: "An ADR-backed enforcement policy governing Yabai admission, egress, and execution constraints.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    decisionId: str(),
+    policyName: str(),
     adrReference: str(),
-    decisionStatus: str(),
-    decidedAt: ts(),
-    isBinding: bool(),
-    rationale: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    enforcementLevel: str(),
+    egressAllowed: bool(),
+    effectiveFrom: ts(),
+    effectiveUntil: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objEntityRecord = defineObject({
-  apiName: "EntityRecord",
-  displayName: "Entity Record",
-  pluralDisplayName: "Entity Records",
-  description: "A content entity stored in the Yabai knowledge graph, representing a domain object with typed properties.",
+export const objWasmAppviewBuild = defineObject({
+  apiName: "WasmAppviewBuild",
+  displayName: "WASM Appview Build",
+  pluralDisplayName: "WASM Appview Builds",
+  description: "A compiled WASM artifact for the Yabai appview, tracking build provenance and deployment target.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
+    buildId: str(),
+    sourceCommitSha: str(),
+    targetPlatform: str(),
+    artifactSizeBytes: int(),
+    buildTimestamp: ts(),
+    wranglerDeployed: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objKotodamaEntity = defineObject({
+  apiName: "KotodamaEntity",
+  displayName: "Kotodama Entity",
+  pluralDisplayName: "Kotodama Entitys",
+  description: "A governed content entity from the Kotodama knowledge graph, representing a domain concept or artifact.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    entityLabel: str(),
     entityType: str(),
     schemaVersion: str(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objKotodamaArtifact = defineObject({
-  apiName: "KotodamaArtifact",
-  displayName: "Kotodama Artifact",
-  pluralDisplayName: "Kotodama Artifacts",
-  description: "A Kotodama S-form governance artifact (e.g., kotodama.jsonld) that defines ontology constraints and invariants.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    artifactId: str(),
-    artifactType: str(),
-    waveNumber: int(),
-    language: str(),
+    lastModifiedAt: ts(),
     isPublished: bool(),
-    publishedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objDeploymentRun = defineObject({
-  apiName: "DeploymentRun",
-  displayName: "Deployment Run",
-  pluralDisplayName: "Deployment Runs",
-  description: "A Wrangler-based deployment execution for the Yabai appview, tracking build and deploy stages.",
+export const objMigrationTask = defineObject({
+  apiName: "MigrationTask",
+  displayName: "Migration Task",
+  pluralDisplayName: "Migration Tasks",
+  description: "A tracked migration task from MIGRATION-TODO.md, representing work needed to complete the Yabai wave transition.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    deploymentId: str(),
-    environment: str(),
-    buildStatus: str(),
-    deployStatus: str(),
-    deployedAt: ts(),
-    rollbackTriggered: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    taskTitle: str(),
+    taskStatus: str(),
+    priorityRank: int(),
+    estimatedHours: dbl(),
+    assignedTo: str(),
+    dueDate: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkPipelineRunProducesRiskAssessment = defineLink({
-  apiName: "pipelineRunProducesRiskAssessment",
+export const linkPipelineRunExecutedUnderPolicy = defineLink({
+  apiName: "pipelineRunExecutedUnderPolicy",
   one: {
-    object: objPipelineRun,
+    object: objYabaiPipelineRun,
     metadata: {
-      apiName: "riskAssessments",
-      displayName: "riskAssessments",
-      pluralDisplayName: "riskAssessments",
+      apiName: "policyApplied",
+      displayName: "policyApplied",
+      pluralDisplayName: "policyApplied",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objWellbecomingRiskAssessment,
+    object: objEnforcementPolicy,
     metadata: {
-      apiName: "producingPipelineRun",
-      displayName: "producingPipelineRun",
-      pluralDisplayName: "producingPipelineRun",
+      apiName: "governedRuns",
+      displayName: "governedRuns",
+      pluralDisplayName: "governedRuns",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkRiskAssessmentInformsEnforcement = defineLink({
-  apiName: "riskAssessmentInformsEnforcement",
+export const linkRiskRecordMitigatedByPolicy = defineLink({
+  apiName: "riskRecordMitigatedByPolicy",
   one: {
-    object: objWellbecomingRiskAssessment,
+    object: objWellbecomingRiskRecord,
     metadata: {
-      apiName: "enforcementDecisions",
-      displayName: "enforcementDecisions",
-      pluralDisplayName: "enforcementDecisions",
+      apiName: "mitigatingPolicy",
+      displayName: "mitigatingPolicy",
+      pluralDisplayName: "mitigatingPolicy",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objEnforcementDecision,
+    object: objEnforcementPolicy,
     metadata: {
-      apiName: "informingRiskAssessment",
-      displayName: "informingRiskAssessment",
-      pluralDisplayName: "informingRiskAssessment",
+      apiName: "mitigatedRisks",
+      displayName: "mitigatedRisks",
+      pluralDisplayName: "mitigatedRisks",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkEntityRecordReferencedByEnforcement = defineLink({
-  apiName: "entityRecordReferencedByEnforcement",
+export const linkWasmBuildValidatedByPipeline = defineLink({
+  apiName: "wasmBuildValidatedByPipeline",
   one: {
-    object: objEntityRecord,
+    object: objWasmAppviewBuild,
     metadata: {
-      apiName: "enforcementDecisions",
-      displayName: "enforcementDecisions",
-      pluralDisplayName: "enforcementDecisions",
+      apiName: "validatingRun",
+      displayName: "validatingRun",
+      pluralDisplayName: "validatingRun",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objEnforcementDecision,
+    object: objYabaiPipelineRun,
     metadata: {
-      apiName: "referencedEntityRecords",
-      displayName: "referencedEntityRecords",
-      pluralDisplayName: "referencedEntityRecords",
+      apiName: "validatedBuilds",
+      displayName: "validatedBuilds",
+      pluralDisplayName: "validatedBuilds",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkKotodamaArtifactGovernsEntityRecord = defineLink({
-  apiName: "kotodamaArtifactGovernsEntityRecord",
+export const linkKotodamaEntityReferencedByRisk = defineLink({
+  apiName: "kotodamaEntityReferencedByRisk",
   one: {
-    object: objKotodamaArtifact,
+    object: objWellbecomingRiskRecord,
     metadata: {
-      apiName: "governedEntityRecords",
-      displayName: "governedEntityRecords",
-      pluralDisplayName: "governedEntityRecords",
+      apiName: "referencedEntity",
+      displayName: "referencedEntity",
+      pluralDisplayName: "referencedEntity",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objEntityRecord,
+    object: objKotodamaEntity,
     metadata: {
-      apiName: "governingKotodamaArtifact",
-      displayName: "governingKotodamaArtifact",
-      pluralDisplayName: "governingKotodamaArtifact",
+      apiName: "referencingRisks",
+      displayName: "referencingRisks",
+      pluralDisplayName: "referencingRisks",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkDeploymentRunValidatedByPipelineRun = defineLink({
-  apiName: "deploymentRunValidatedByPipelineRun",
+export const linkMigrationTaskTrackedByPipeline = defineLink({
+  apiName: "migrationTaskTrackedByPipeline",
   one: {
-    object: objDeploymentRun,
+    object: objMigrationTask,
     metadata: {
-      apiName: "validationPipelineRuns",
-      displayName: "validationPipelineRuns",
-      pluralDisplayName: "validationPipelineRuns",
+      apiName: "trackingRun",
+      displayName: "trackingRun",
+      pluralDisplayName: "trackingRun",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objPipelineRun,
+    object: objYabaiPipelineRun,
     metadata: {
-      apiName: "validatingDeploymentRun",
-      displayName: "validatingDeploymentRun",
-      pluralDisplayName: "validatingDeploymentRun",
+      apiName: "trackedTasks",
+      displayName: "trackedTasks",
+      pluralDisplayName: "trackedTasks",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const actionInitiatePipelineRun = defineCreateObjectAction({
-  objectType: objPipelineRun,
-  apiName: "initiate-pipeline-run",
-  displayName: "Initiate Pipeline Run",
-  description: "Creates a new PipelineRun record and sets status to 'running' with the current timestamp as startedAt.",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "yabaiWellbecomingGovernanceToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "yabaiWellbecomingGovernanceGovernedRecords",
+      displayName: "yabaiWellbecomingGovernanceGovernedRecords",
+      pluralDisplayName: "yabaiWellbecomingGovernanceGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objYabaiPipelineRun,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "yabaiWellbecomingGovernanceToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "yabaiWellbecomingGovernanceDomainItems",
+      displayName: "yabaiWellbecomingGovernanceDomainItems",
+      pluralDisplayName: "yabaiWellbecomingGovernanceDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objYabaiPipelineRun,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionAdmitPipelineRun = defineCreateObjectAction({
+  objectType: objYabaiPipelineRun,
+  apiName: "admit-pipeline-run",
+  displayName: "Admit Pipeline Run",
+  description: "Creates a new pipeline run record with VALIDATE_ONLY admission and computes the validation digest.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     runId: reqStr(),
-    status: reqStr(),
     startedAt: reqTs(),
+    completedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -361,17 +470,17 @@ export const actionInitiatePipelineRun = defineCreateObjectAction({
   },
 });
 
-export const actionCompleteRiskAssessment = defineCreateObjectAction({
-  objectType: objWellbecomingRiskAssessment,
-  apiName: "complete-risk-assessment",
-  displayName: "Complete Risk Assessment",
-  description: "Updates a WellbecomingRiskAssessment to set mitigationStatus to 'resolved' and records the completion timestamp.",
+export const actionEscalateWellbecomingRisk = defineCreateObjectAction({
+  objectType: objWellbecomingRiskRecord,
+  apiName: "escalate-wellbecoming-risk",
+  displayName: "Escalate Wellbecoming Risk",
+  description: "Increases the severity score of a risk record and flags it for immediate policy review.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    assessmentId: reqStr(),
+    riskTitle: reqStr(),
     riskCategory: reqStr(),
-    severity: reqInt(),
+    severityScore: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -380,17 +489,17 @@ export const actionCompleteRiskAssessment = defineCreateObjectAction({
   },
 });
 
-export const actionApproveEnforcementDecision = defineCreateObjectAction({
-  objectType: objEnforcementDecision,
-  apiName: "approve-enforcement-decision",
-  displayName: "Approve Enforcement Decision",
-  description: "Transitions an EnforcementDecision from 'proposed' to 'approved', sets isBinding to true, and records decidedAt.",
+export const actionActivateEnforcementPolicy = defineCreateObjectAction({
+  objectType: objEnforcementPolicy,
+  apiName: "activate-enforcement-policy",
+  displayName: "Activate Enforcement Policy",
+  description: "Sets an enforcement policy to active with a computed effectiveFrom timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    decisionId: reqStr(),
+    policyName: reqStr(),
     adrReference: reqStr(),
-    decisionStatus: reqStr(),
+    enforcementLevel: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -399,17 +508,36 @@ export const actionApproveEnforcementDecision = defineCreateObjectAction({
   },
 });
 
-export const actionDeactivateEntityRecord = defineCreateObjectAction({
-  objectType: objEntityRecord,
-  apiName: "deactivate-entity-record",
-  displayName: "Deactivate Entity Record",
-  description: "Sets isActive to false on an EntityRecord and updates the updatedAt timestamp to mark deactivation.",
+export const actionPromoteWasmBuild = defineCreateObjectAction({
+  objectType: objWasmAppviewBuild,
+  apiName: "promote-wasm-build",
+  displayName: "Promote WASM Build",
+  description: "Marks a WASM build as Wrangler-deployed after E2E validation passes.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
+    buildId: reqStr(),
+    sourceCommitSha: reqStr(),
+    targetPlatform: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionPublishKotodamaEntity = defineCreateObjectAction({
+  objectType: objKotodamaEntity,
+  apiName: "publish-kotodama-entity",
+  displayName: "Publish Kotodama Entity",
+  description: "Sets a Kotodama entity to published status and stamps the lastModifiedAt timestamp.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    entityLabel: reqStr(),
     entityType: reqStr(),
     schemaVersion: reqStr(),
-    isActive: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -418,36 +546,17 @@ export const actionDeactivateEntityRecord = defineCreateObjectAction({
   },
 });
 
-export const actionPublishKotodamaArtifact = defineCreateObjectAction({
-  objectType: objKotodamaArtifact,
-  apiName: "publish-kotodama-artifact",
-  displayName: "Publish Kotodama Artifact",
-  description: "Sets isPublished to true on a KotodamaArtifact and records the publishedAt timestamp.",
+export const actionCompleteMigrationTask = defineCreateObjectAction({
+  objectType: objMigrationTask,
+  apiName: "complete-migration-task",
+  displayName: "Complete Migration Task",
+  description: "Marks a migration task as DONE and records the completedAt timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    artifactId: reqStr(),
-    artifactType: reqStr(),
-    waveNumber: reqInt(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionTriggerDeploymentRollback = defineCreateObjectAction({
-  objectType: objDeploymentRun,
-  apiName: "trigger-deployment-rollback",
-  displayName: "Trigger Deployment Rollback",
-  description: "Sets rollbackTriggered to true on a DeploymentRun and records the rollback initiation.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    deploymentId: reqStr(),
-    environment: reqStr(),
-    buildStatus: reqStr(),
+    taskTitle: reqStr(),
+    taskStatus: reqStr(),
+    priorityRank: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

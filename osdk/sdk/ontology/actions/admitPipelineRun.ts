@@ -8,20 +8,20 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace completeRiskAssessment {
+export namespace admitPipelineRun {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    assessedAt: {
-      displayName: 'AssessedAt';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    assessmentId: {
-      displayName: 'AssessmentId';
+    completedAt: {
+      displayName: 'CompletedAt';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'timestamp';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -53,29 +53,41 @@ export namespace completeRiskAssessment {
       nullable: false;
       type: 'string';
     };
-    likelihood: {
-      displayName: 'Likelihood';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
-    };
-    mitigationStatus: {
-      displayName: 'MitigationStatus';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    riskCategory: {
-      displayName: 'RiskCategory';
+    outcomeStatus: {
+      displayName: 'OutcomeStatus';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    severity: {
-      displayName: 'Severity';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    retryCount: {
+      displayName: 'RetryCount';
+      multiplicity: false;
+      nullable: true;
       type: 'integer';
+    };
+    runId: {
+      displayName: 'RunId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    startedAt: {
+      displayName: 'StartedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,12 +104,12 @@ export namespace completeRiskAssessment {
   };
 
   /**
-   * Updates a WellbecomingRiskAssessment to set mitigationStatus to 'resolved' and records the completion timestamp.
+   * Creates a new pipeline run record with VALIDATE_ONLY admission and computes the validation digest.
    */
   export interface Params {
-    readonly assessedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly assessmentId: ActionParam.PrimitiveType<'string'>;
+    readonly completedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -109,13 +121,17 @@ export namespace completeRiskAssessment {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly likelihood?: ActionParam.PrimitiveType<'double'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly mitigationStatus?: ActionParam.PrimitiveType<'string'> | null;
+    readonly outcomeStatus?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly riskCategory: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly severity: ActionParam.PrimitiveType<'integer'>;
+    readonly retryCount?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly runId: ActionParam.PrimitiveType<'string'>;
+
+    readonly startedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +141,71 @@ export namespace completeRiskAssessment {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Updates a WellbecomingRiskAssessment to set mitigationStatus to 'resolved' and records the completion timestamp.
+     * Creates a new pipeline run record with VALIDATE_ONLY admission and computes the validation digest.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: completeRiskAssessment.Params,
+      args: admitPipelineRun.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<completeRiskAssessment.Params>,
+      args: ReadonlyArray<admitPipelineRun.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Updates a WellbecomingRiskAssessment to set mitigationStatus to 'resolved' and records the completion timestamp.
+ * Creates a new pipeline run record with VALIDATE_ONLY admission and computes the validation digest.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [assessedAt]
- * @param {ActionParam.PrimitiveType<"string">} assessmentId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} completedAt
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} [likelihood]
- * @param {ActionParam.PrimitiveType<"string">} [mitigationStatus]
- * @param {ActionParam.PrimitiveType<"string">} riskCategory
- * @param {ActionParam.PrimitiveType<"integer">} severity
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [outcomeStatus]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} [retryCount]
+ * @param {ActionParam.PrimitiveType<"string">} runId
+ * @param {ActionParam.PrimitiveType<"timestamp">} startedAt
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface completeRiskAssessment extends ActionDefinition<completeRiskAssessment.Signatures> {
+export interface admitPipelineRun extends ActionDefinition<admitPipelineRun.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'completeRiskAssessment';
-    description: "Updates a WellbecomingRiskAssessment to set mitigationStatus to 'resolved' and records the completion timestamp.";
-    displayName: 'Complete Risk Assessment';
+    apiName: 'admitPipelineRun';
+    description: 'Creates a new pipeline run record with VALIDATE_ONLY admission and computes the validation digest.';
+    displayName: 'Admit Pipeline Run';
     modifiedEntities: {
-      WellbecomingRiskAssessment: {
+      YabaiPipelineRun: {
         created: true;
         modified: false;
       };
     };
-    parameters: completeRiskAssessment.ParamsDefinition;
-    rid: 'ri.action.complete-risk-assessment';
+    parameters: admitPipelineRun.ParamsDefinition;
+    rid: 'ri.action.admit-pipeline-run';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'complete-risk-assessment';
+    unsanitizedApiName: 'admit-pipeline-run';
 
-    signatures: completeRiskAssessment.Signatures;
+    signatures: admitPipelineRun.Signatures;
   };
-  apiName: 'completeRiskAssessment';
+  apiName: 'admitPipelineRun';
   type: 'action';
-  unsanitizedApiName: 'complete-risk-assessment';
+  unsanitizedApiName: 'admit-pipeline-run';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const completeRiskAssessment: completeRiskAssessment = {
-  apiName: 'completeRiskAssessment',
+export const admitPipelineRun: admitPipelineRun = {
+  apiName: 'admitPipelineRun',
   type: 'action',
-  unsanitizedApiName: 'complete-risk-assessment',
+  unsanitizedApiName: 'admit-pipeline-run',
   osdkMetadata: $osdkMetadata,
 };

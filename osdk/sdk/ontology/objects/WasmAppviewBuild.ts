@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WellbecomingRiskAssessment } from './WellbecomingRiskAssessment.js';
-import type { EntityRecord } from './EntityRecord.js';
+import type { YabaiPipelineRun } from './YabaiPipelineRun.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,58 +15,60 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace EnforcementDecision {
+export namespace WasmAppviewBuild {
   export type PropertyKeys =
-    | 'adrReference'
+    | 'artifactSizeBytes'
+    | 'buildId'
+    | 'buildTimestamp'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'decidedAt'
-    | 'decisionId'
-    | 'decisionStatus'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isBinding'
-    | 'rationale'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sourceCommitSha'
+    | 'targetPlatform'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'wranglerDeployed';
 
   export interface Links {
-    readonly informingRiskAssessment: $SingleLinkAccessor<WellbecomingRiskAssessment>;
-    readonly referencedEntityRecords: $SingleLinkAccessor<EntityRecord>;
+    readonly validatingRun: YabaiPipelineRun.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AdrReference'
+     *   display name: 'ArtifactSizeBytes'
      */
-    readonly adrReference: $PropType['string'] | undefined;
+    readonly artifactSizeBytes: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'BuildId'
+     */
+    readonly buildId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'BuildTimestamp'
+     */
+    readonly buildTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DecidedAt'
-     */
-    readonly decidedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DecisionId'
-     */
-    readonly decisionId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DecisionStatus'
-     */
-    readonly decisionStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -95,15 +96,27 @@ export namespace EnforcementDecision {
     /**
      *   property status: active
      *
-     *   display name: 'IsBinding'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isBinding: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Rationale'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly rationale: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceCommitSha'
+     */
+    readonly sourceCommitSha: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetPlatform'
+     */
+    readonly targetPlatform: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,38 +129,44 @@ export namespace EnforcementDecision {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'WranglerDeployed'
+     */
+    readonly wranglerDeployed: $PropType['boolean'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<EnforcementDecision, EnforcementDecision.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<WasmAppviewBuild, WasmAppviewBuild.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EnforcementDecision.Props = keyof EnforcementDecision.Props,
-  > = $Osdk.Instance<EnforcementDecision, OPTIONS, K>;
+    K extends keyof WasmAppviewBuild.Props = keyof WasmAppviewBuild.Props,
+  > = $Osdk.Instance<WasmAppviewBuild, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EnforcementDecision.Props = keyof EnforcementDecision.Props,
+    K extends keyof WasmAppviewBuild.Props = keyof WasmAppviewBuild.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface EnforcementDecision extends $ObjectTypeDefinition {
+export interface WasmAppviewBuild extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'EnforcementDecision';
+  apiName: 'WasmAppviewBuild';
   primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: EnforcementDecision.ObjectSet;
-    props: EnforcementDecision.Props;
-    linksType: EnforcementDecision.Links;
-    strictProps: EnforcementDecision.StrictProps;
+    objectSet: WasmAppviewBuild.ObjectSet;
+    props: WasmAppviewBuild.Props;
+    linksType: WasmAppviewBuild.Links;
+    strictProps: WasmAppviewBuild.StrictProps;
     requiredProps: 'entityId';
-    apiName: 'EnforcementDecision';
-    description: 'An ADR-backed enforcement decision governing Yabai platform behavior, including rationale and approval chain.';
-    displayName: 'Enforcement Decision';
+    apiName: 'WasmAppviewBuild';
+    description: 'A compiled WASM artifact for the Yabai appview, tracking build provenance and deployment target.';
+    displayName: 'WASM Appview Build';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,14 +174,13 @@ export interface EnforcementDecision extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      informingRiskAssessment: $ObjectMetadata.Link<WellbecomingRiskAssessment, false>;
-      referencedEntityRecords: $ObjectMetadata.Link<EntityRecord, false>;
+      validatingRun: $ObjectMetadata.Link<YabaiPipelineRun, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -171,33 +189,33 @@ export interface EnforcementDecision extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AdrReference'
+       *   display name: 'ArtifactSizeBytes'
        */
-      adrReference: $PropertyDef<'string', 'nullable', 'single'>;
+      artifactSizeBytes: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'BuildId'
+       */
+      buildId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'BuildTimestamp'
+       */
+      buildTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DecidedAt'
-       */
-      decidedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DecisionId'
-       */
-      decisionId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DecisionStatus'
-       */
-      decisionStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -225,15 +243,27 @@ export interface EnforcementDecision extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsBinding'
+       *   display name: 'OntologyVerificationState'
        */
-      isBinding: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Rationale'
+       *   display name: 'RepositoryAnchorId'
        */
-      rationale: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceCommitSha'
+       */
+      sourceCommitSha: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetPlatform'
+       */
+      targetPlatform: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,8 +276,14 @@ export interface EnforcementDecision extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'WranglerDeployed'
+       */
+      wranglerDeployed: $PropertyDef<'boolean', 'nullable', 'single'>;
     };
-    rid: 'ri.EnforcementDecision';
+    rid: 'ri.WasmAppviewBuild';
     status: 'ACTIVE';
     titleProperty: 'entityId';
     type: 'object';
@@ -255,13 +291,13 @@ export interface EnforcementDecision extends $ObjectTypeDefinition {
   };
 }
 
-export const EnforcementDecision = {
+export const WasmAppviewBuild = {
   type: 'object',
-  apiName: 'EnforcementDecision',
+  apiName: 'WasmAppviewBuild',
   osdkMetadata: $osdkMetadata,
   primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.EnforcementDecision',
+    rid: 'ri.WasmAppviewBuild',
   },
-} satisfies EnforcementDecision & { internalDoNotUseMetadata: { rid: string } } as EnforcementDecision;
+} satisfies WasmAppviewBuild & { internalDoNotUseMetadata: { rid: string } } as WasmAppviewBuild;

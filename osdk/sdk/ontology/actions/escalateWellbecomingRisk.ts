@@ -8,19 +8,13 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace publishKotodamaArtifact {
+export namespace escalateWellbecomingRisk {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    artifactId: {
-      displayName: 'ArtifactId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    artifactType: {
-      displayName: 'ArtifactType';
-      multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -53,23 +47,53 @@ export namespace publishKotodamaArtifact {
       nullable: false;
       type: 'string';
     };
-    isPublished: {
-      displayName: 'IsPublished';
+    identifiedAt: {
+      displayName: 'IdentifiedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    likelihoodEstimate: {
+      displayName: 'LikelihoodEstimate';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
+    mitigationActive: {
+      displayName: 'MitigationActive';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    language: {
-      displayName: 'Language';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    publishedAt: {
-      displayName: 'PublishedAt';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    riskCategory: {
+      displayName: 'RiskCategory';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    riskTitle: {
+      displayName: 'RiskTitle';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    severityScore: {
+      displayName: 'SeverityScore';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -83,21 +107,13 @@ export namespace publishKotodamaArtifact {
       nullable: false;
       type: 'string';
     };
-    waveNumber: {
-      displayName: 'WaveNumber';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
   };
 
   /**
-   * Sets isPublished to true on a KotodamaArtifact and records the publishedAt timestamp.
+   * Increases the severity score of a risk record and flags it for immediate policy review.
    */
   export interface Params {
-    readonly artifactId: ActionParam.PrimitiveType<'string'>;
-
-    readonly artifactType: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -109,85 +125,96 @@ export namespace publishKotodamaArtifact {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isPublished?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly identifiedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly language?: ActionParam.PrimitiveType<'string'> | null;
+    readonly likelihoodEstimate?: ActionParam.PrimitiveType<'double'> | null;
 
-    readonly publishedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly mitigationActive?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly riskCategory: ActionParam.PrimitiveType<'string'>;
+
+    readonly riskTitle: ActionParam.PrimitiveType<'string'>;
+
+    readonly severityScore: ActionParam.PrimitiveType<'double'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly waveNumber: ActionParam.PrimitiveType<'integer'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Sets isPublished to true on a KotodamaArtifact and records the publishedAt timestamp.
+     * Increases the severity score of a risk record and flags it for immediate policy review.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: publishKotodamaArtifact.Params,
+      args: escalateWellbecomingRisk.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<publishKotodamaArtifact.Params>,
+      args: ReadonlyArray<escalateWellbecomingRisk.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Sets isPublished to true on a KotodamaArtifact and records the publishedAt timestamp.
+ * Increases the severity score of a risk record and flags it for immediate policy review.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} artifactId
- * @param {ActionParam.PrimitiveType<"string">} artifactType
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isPublished]
- * @param {ActionParam.PrimitiveType<"string">} [language]
- * @param {ActionParam.PrimitiveType<"timestamp">} [publishedAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [identifiedAt]
+ * @param {ActionParam.PrimitiveType<"double">} [likelihoodEstimate]
+ * @param {ActionParam.PrimitiveType<"boolean">} [mitigationActive]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} riskCategory
+ * @param {ActionParam.PrimitiveType<"string">} riskTitle
+ * @param {ActionParam.PrimitiveType<"double">} severityScore
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"integer">} waveNumber
  */
-export interface publishKotodamaArtifact extends ActionDefinition<publishKotodamaArtifact.Signatures> {
+export interface escalateWellbecomingRisk extends ActionDefinition<escalateWellbecomingRisk.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'publishKotodamaArtifact';
-    description: 'Sets isPublished to true on a KotodamaArtifact and records the publishedAt timestamp.';
-    displayName: 'Publish Kotodama Artifact';
+    apiName: 'escalateWellbecomingRisk';
+    description: 'Increases the severity score of a risk record and flags it for immediate policy review.';
+    displayName: 'Escalate Wellbecoming Risk';
     modifiedEntities: {
-      KotodamaArtifact: {
+      WellbecomingRiskRecord: {
         created: true;
         modified: false;
       };
     };
-    parameters: publishKotodamaArtifact.ParamsDefinition;
-    rid: 'ri.action.publish-kotodama-artifact';
+    parameters: escalateWellbecomingRisk.ParamsDefinition;
+    rid: 'ri.action.escalate-wellbecoming-risk';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'publish-kotodama-artifact';
+    unsanitizedApiName: 'escalate-wellbecoming-risk';
 
-    signatures: publishKotodamaArtifact.Signatures;
+    signatures: escalateWellbecomingRisk.Signatures;
   };
-  apiName: 'publishKotodamaArtifact';
+  apiName: 'escalateWellbecomingRisk';
   type: 'action';
-  unsanitizedApiName: 'publish-kotodama-artifact';
+  unsanitizedApiName: 'escalate-wellbecoming-risk';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const publishKotodamaArtifact: publishKotodamaArtifact = {
-  apiName: 'publishKotodamaArtifact',
+export const escalateWellbecomingRisk: escalateWellbecomingRisk = {
+  apiName: 'escalateWellbecomingRisk',
   type: 'action',
-  unsanitizedApiName: 'publish-kotodama-artifact',
+  unsanitizedApiName: 'escalate-wellbecoming-risk',
   osdkMetadata: $osdkMetadata,
 };
